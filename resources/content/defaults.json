@@ -1,0 +1,840 @@
+{
+    "general": {
+        "brand": {
+            "initials": "KH",
+            "name": "Kamrul Hasan",
+            "role": "Laravel + Vue.js Developer",
+            "email": "hello@example.com"
+        },
+        "navItems": [
+            {
+                "label": "Home",
+                "target": "home",
+                "icon": "House"
+            },
+            {
+                "label": "Work",
+                "target": "showcase",
+                "icon": "MonitorPlay"
+            },
+            {
+                "label": "Services",
+                "target": "services",
+                "icon": "Layers3"
+            },
+            {
+                "label": "Projects",
+                "target": "projects",
+                "icon": "FolderKanban"
+            },
+            {
+                "label": "About",
+                "target": "about",
+                "icon": "UserRound"
+            },
+            {
+                "label": "Contact",
+                "target": "contact",
+                "icon": "Send"
+            }
+        ],
+        "socials": [
+            {
+                "label": "GitHub",
+                "icon": "Github",
+                "href": "#"
+            },
+            {
+                "label": "LinkedIn",
+                "icon": "Linkedin",
+                "href": "#"
+            },
+            {
+                "label": "Portfolio",
+                "icon": "Globe",
+                "href": "#"
+            },
+            {
+                "label": "Email",
+                "icon": "Mail",
+                "href": "mailto:hello@example.com"
+            }
+        ]
+    },
+    "hero": {
+        "badge": "Available for freelance projects",
+        "titleStart": "I craft",
+        "titleHighlight": "premium web apps",
+        "titleEnd": "that grow your business.",
+        "rotatingPrefix": "Specialized in",
+        "rotatingWords": [
+            "SaaS Dashboards",
+            "Business Websites",
+            "Admin Panels",
+            "REST APIs",
+            "Vue SPAs"
+        ],
+        "description": "I am Kamrul Hasan, a Laravel and Vue.js developer building fast, scalable and beautifully crafted web experiences for startups, agencies and growing brands.",
+        "primaryCta": {
+            "label": "Start a Project",
+            "href": "mailto:hello@example.com"
+        },
+        "secondaryCta": {
+            "label": "View My Work",
+            "href": "#showcase"
+        },
+        "photo": "/images/kamrul.jpeg",
+        "stats": [
+            {
+                "value": 3,
+                "suffix": "+",
+                "label": "Years experience"
+            },
+            {
+                "value": 25,
+                "suffix": "+",
+                "label": "Projects delivered"
+            },
+            {
+                "value": 100,
+                "suffix": "%",
+                "label": "Client focused"
+            }
+        ],
+        "rating": {
+            "score": "5.0",
+            "text": "Client rating"
+        },
+        "floatingCards": {
+            "status": {
+                "title": "Open to work",
+                "text": "Replies within 24h"
+            },
+            "projects": {
+                "value": "25+",
+                "text": "Projects shipped"
+            }
+        },
+        "orbitIcons": [
+            "Code2",
+            "Database",
+            "ServerCog",
+            "Layers3",
+            "Zap",
+            "ShieldCheck"
+        ],
+        "techStack": [
+            "Laravel",
+            "Vue.js",
+            "Tailwind CSS",
+            "MySQL",
+            "REST API",
+            "Inertia.js",
+            "Pinia",
+            "Livewire",
+            "Git",
+            "Docker"
+        ]
+    },
+    "showcase": {
+        "kicker": "Live project showcase",
+        "title": "Front pages I have designed & built",
+        "description": "A quick look at real client-style landing pages. Hover a preview to scroll the full page.",
+        "autoplay": 5500,
+        "projects": [
+            {
+                "title": "FinTrack Analytics",
+                "category": "SaaS Dashboard",
+                "description": "Revenue, subscriptions and user analytics in one clean, real-time dashboard.",
+                "url": "fintrack.app",
+                "link": "#",
+                "image": "",
+                "color": "#17a86e",
+                "stack": [
+                    "Laravel",
+                    "Vue 3",
+                    "Charts"
+                ]
+            },
+            {
+                "title": "BookEase",
+                "category": "Booking Platform",
+                "description": "Service booking flow with schedules, customer requests and admin review.",
+                "url": "bookease.io",
+                "link": "#",
+                "image": "",
+                "color": "#2563eb",
+                "stack": [
+                    "Laravel",
+                    "Vue",
+                    "MySQL"
+                ]
+            },
+            {
+                "title": "ShopPilot",
+                "category": "Ecommerce Admin",
+                "description": "Products, orders, customers and reports for everyday shop operations.",
+                "url": "shoppilot.store",
+                "link": "#",
+                "image": "",
+                "color": "#f97316",
+                "stack": [
+                    "Laravel",
+                    "Vue SPA",
+                    "Reports"
+                ]
+            },
+            {
+                "title": "Nestora Realty",
+                "category": "Real Estate Website",
+                "description": "Property listings with smart filters, agent profiles and lead capture.",
+                "url": "nestora.com",
+                "link": "#",
+                "image": "",
+                "color": "#8b5cf6",
+                "stack": [
+                    "Laravel",
+                    "Inertia",
+                    "Tailwind"
+                ]
+            },
+            {
+                "title": "EduSphere",
+                "category": "Learning Platform",
+                "description": "Courses, lessons and student progress tracking with a modern UI.",
+                "url": "edusphere.academy",
+                "link": "#",
+                "image": "",
+                "color": "#0ea5b7",
+                "stack": [
+                    "Laravel",
+                    "Vue 3",
+                    "API"
+                ]
+            }
+        ]
+    },
+    "services": {
+        "kicker": "What I do",
+        "icon": "Rocket",
+        "title": "Services built to move your business forward",
+        "description": "From a single landing page to a full SaaS product, every package comes with clear scope, clean code and a smooth handover.",
+        "items": [
+            {
+                "icon": "Layers3",
+                "title": "Laravel + Vue SPA",
+                "description": "Single page applications with clean UI, reusable components, API integration and smooth user flows.",
+                "features": [
+                    "Vue 3 frontend",
+                    "Laravel API backend",
+                    "Responsive dashboard UI"
+                ],
+                "tag": "Best for SaaS",
+                "featured": true
+            },
+            {
+                "icon": "Store",
+                "title": "Business Website",
+                "description": "Premium portfolio, agency and landing pages designed to turn visitors into real inquiries.",
+                "features": [
+                    "Conversion-ready sections",
+                    "Fast Vite build",
+                    "SEO-friendly structure"
+                ],
+                "tag": "Client hunter"
+            },
+            {
+                "icon": "ServerCog",
+                "title": "Admin Panel & Backend",
+                "description": "Secure admin systems for users, orders, bookings, content, reports and business workflows.",
+                "features": [
+                    "Role-based access",
+                    "CRUD modules",
+                    "Clean database flow"
+                ],
+                "tag": "Operations"
+            },
+            {
+                "icon": "Wrench",
+                "title": "Bug Fixing & Maintenance",
+                "description": "Fix bugs, upgrade Laravel versions, speed up slow pages and keep your existing app healthy.",
+                "features": [
+                    "Laravel upgrades",
+                    "Performance tuning",
+                    "Ongoing support"
+                ],
+                "tag": "Support"
+            }
+        ],
+        "panel": {
+            "kicker": "Built for buyer confidence",
+            "title": "Simple process, professional result, easy handover.",
+            "description": "You always know what you are getting: a clear plan before work starts, regular updates while I build, and clean, documented code at the end.",
+            "cta": {
+                "label": "Discuss your project",
+                "href": "#contact"
+            },
+            "points": [
+                {
+                    "icon": "Code2",
+                    "label": "Clean Laravel architecture"
+                },
+                {
+                    "icon": "Smartphone",
+                    "label": "Responsive Vue components"
+                },
+                {
+                    "icon": "MoonStar",
+                    "label": "Light and dark mode UI"
+                },
+                {
+                    "icon": "Store",
+                    "label": "Marketplace-ready presentation"
+                },
+                {
+                    "icon": "Gauge",
+                    "label": "Speed-focused frontend"
+                },
+                {
+                    "icon": "FileText",
+                    "label": "Clear handover notes"
+                }
+            ],
+            "stats": [
+                {
+                    "value": "24h",
+                    "label": "Fast reply"
+                },
+                {
+                    "value": "3 step",
+                    "label": "Simple workflow"
+                },
+                {
+                    "value": "Demo",
+                    "label": "Data included"
+                }
+            ]
+        }
+    },
+    "projects": {
+        "kicker": "Featured work",
+        "icon": "BriefcaseBusiness",
+        "title": "Case studies with real business use cases",
+        "description": "A closer look at how I plan, build and ship Laravel + Vue.js products for startups, agencies and business owners.",
+        "items": [
+            {
+                "title": "SaaS Analytics Dashboard",
+                "category": "Laravel API + Vue SPA",
+                "icon": "LayoutDashboard",
+                "description": "A clean dashboard for tracking revenue, users, subscriptions and business performance in one place.",
+                "stack": [
+                    "Laravel",
+                    "Vue 3",
+                    "REST API",
+                    "Charts"
+                ],
+                "results": [
+                    "Role-based dashboard",
+                    "Realtime-ready UI",
+                    "Reusable components"
+                ],
+                "metrics": [
+                    {
+                        "value": "12+",
+                        "label": "Dashboard widgets"
+                    },
+                    {
+                        "value": "4",
+                        "label": "User roles"
+                    }
+                ],
+                "color": "#17a86e",
+                "variant": "analytics",
+                "image": "",
+                "link": "#"
+            },
+            {
+                "title": "Service Booking Platform",
+                "category": "Business Web App",
+                "icon": "CalendarCheck",
+                "description": "A booking flow for service businesses with customer requests, schedule management and admin review tools.",
+                "stack": [
+                    "Laravel",
+                    "Vue",
+                    "MySQL",
+                    "Auth"
+                ],
+                "results": [
+                    "Fast booking flow",
+                    "Admin management",
+                    "Mobile-first layout"
+                ],
+                "metrics": [
+                    {
+                        "value": "3-step",
+                        "label": "Booking flow"
+                    },
+                    {
+                        "value": "100%",
+                        "label": "Mobile friendly"
+                    }
+                ],
+                "color": "#2563eb",
+                "variant": "booking",
+                "image": "",
+                "link": "#"
+            },
+            {
+                "title": "Ecommerce Admin System",
+                "category": "Backend + Admin Panel",
+                "icon": "ShoppingCart",
+                "description": "A practical admin panel for products, orders, customers, reports and everyday shop operations.",
+                "stack": [
+                    "Laravel",
+                    "Vue SPA",
+                    "CRUD",
+                    "Reports"
+                ],
+                "results": [
+                    "Order workflow",
+                    "Product controls",
+                    "Clean data tables"
+                ],
+                "metrics": [
+                    {
+                        "value": "5",
+                        "label": "Core modules"
+                    },
+                    {
+                        "value": "1-click",
+                        "label": "Order updates"
+                    }
+                ],
+                "color": "#f97316",
+                "variant": "commerce",
+                "image": "",
+                "link": "#"
+            }
+        ],
+        "cta": {
+            "text": "Have a similar project in mind?",
+            "label": "Let's build it together",
+            "href": "#contact"
+        }
+    },
+    "about": {
+        "kicker": "About me",
+        "icon": "Handshake",
+        "title": "I build useful websites that look polished and work smoothly.",
+        "paragraphs": [
+            "I am Kamrul Hasan, a Laravel and Vue.js developer who enjoys turning business ideas into modern web experiences. My focus is clean structure, responsive design, simple user flows and reliable implementation that clients can understand and maintain.",
+            "Every project gets the same care: clear communication from day one, thoughtful UI details, and code that your team can keep building on long after launch."
+        ],
+        "signature": "Kamrul Hasan",
+        "facts": [
+            {
+                "icon": "MapPin",
+                "label": "Based in",
+                "value": "Bangladesh"
+            },
+            {
+                "icon": "Clock3",
+                "label": "Experience",
+                "value": "3+ years"
+            },
+            {
+                "icon": "Globe",
+                "label": "Work mode",
+                "value": "Remote worldwide"
+            },
+            {
+                "icon": "Zap",
+                "label": "Response time",
+                "value": "Within 24h"
+            }
+        ],
+        "primaryCta": {
+            "label": "Let's work together",
+            "href": "#contact"
+        },
+        "secondaryCta": {
+            "label": "Contact info",
+            "href": "#contact"
+        },
+        "profile": {
+            "photo": "/images/kamrul.jpeg",
+            "title": "Developer profile",
+            "subtitle": "Laravel + Vue.js",
+            "highlights": [
+                {
+                    "icon": "Database",
+                    "label": "Backend logic"
+                },
+                {
+                    "icon": "Globe",
+                    "label": "Business websites"
+                },
+                {
+                    "icon": "ShieldCheck",
+                    "label": "Reliable delivery"
+                }
+            ],
+            "skillGroups": [
+                {
+                    "title": "Frontend",
+                    "icon": "Monitor",
+                    "items": [
+                        {
+                            "name": "Vue 3",
+                            "level": 92
+                        },
+                        {
+                            "name": "SPA UI",
+                            "level": 90
+                        },
+                        {
+                            "name": "Responsive CSS",
+                            "level": 94
+                        },
+                        {
+                            "name": "Dark mode",
+                            "level": 88
+                        }
+                    ]
+                },
+                {
+                    "title": "Backend",
+                    "icon": "Server",
+                    "items": [
+                        {
+                            "name": "Laravel",
+                            "level": 93
+                        },
+                        {
+                            "name": "REST API",
+                            "level": 90
+                        },
+                        {
+                            "name": "Authentication",
+                            "level": 88
+                        },
+                        {
+                            "name": "MySQL",
+                            "level": 86
+                        }
+                    ]
+                },
+                {
+                    "title": "Quality",
+                    "icon": "BadgeCheck",
+                    "items": [
+                        {
+                            "name": "Clean code",
+                            "level": 92
+                        },
+                        {
+                            "name": "Performance",
+                            "level": 87
+                        },
+                        {
+                            "name": "Bug fixing",
+                            "level": 90
+                        },
+                        {
+                            "name": "Documentation",
+                            "level": 85
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "process": {
+        "kicker": "How I work",
+        "icon": "Workflow",
+        "title": "A simple 4-step process from idea to launch",
+        "description": "No surprises: you know what happens at every stage and what you get at the end.",
+        "steps": [
+            {
+                "icon": "MessagesSquare",
+                "title": "Discuss",
+                "text": "I understand your business goal, pages, features and the result you want from the website."
+            },
+            {
+                "icon": "Palette",
+                "title": "Design",
+                "text": "I shape a clean interface direction with responsive sections, clear hierarchy and client-friendly content."
+            },
+            {
+                "icon": "Wrench",
+                "title": "Develop",
+                "text": "I build the Laravel and Vue.js structure with reusable components, clean routes and practical backend flow."
+            },
+            {
+                "icon": "Rocket",
+                "title": "Deliver",
+                "text": "I review responsiveness, dark mode and build output, then prepare the project for handover or deployment."
+            }
+        ]
+    },
+    "education": {
+        "enabled": true,
+        "kicker": "Education",
+        "icon": "GraduationCap",
+        "title": "Academic background & continuous learning",
+        "description": "A solid computer science foundation, sharpened every year with hands-on courses and real client projects.",
+        "items": [
+            {
+                "degree": "BSc in Computer Science & Engineering",
+                "institution": "Your University Name",
+                "location": "Bangladesh",
+                "period": "20XX – 20XX",
+                "result": "CGPA X.XX / 4.00",
+                "description": "Software engineering, data structures, databases and web technologies.",
+                "icon": "GraduationCap"
+            },
+            {
+                "degree": "Higher Secondary Certificate (HSC)",
+                "institution": "Your College Name",
+                "location": "Bangladesh",
+                "period": "20XX",
+                "result": "GPA X.XX / 5.00",
+                "description": "Science group.",
+                "icon": "BookOpen"
+            },
+            {
+                "degree": "Secondary School Certificate (SSC)",
+                "institution": "Your School Name",
+                "location": "Bangladesh",
+                "period": "20XX",
+                "result": "GPA X.XX / 5.00",
+                "description": "Science group.",
+                "icon": "School"
+            }
+        ],
+        "certificationsTitle": "Certifications & courses",
+        "certifications": [
+            {
+                "title": "Course or certification name",
+                "issuer": "Platform (e.g. Udemy, Coursera)",
+                "year": "20XX",
+                "link": ""
+            },
+            {
+                "title": "Course or certification name",
+                "issuer": "Platform or institute",
+                "year": "20XX",
+                "link": ""
+            },
+            {
+                "title": "Course or certification name",
+                "issuer": "Platform or institute",
+                "year": "20XX",
+                "link": ""
+            }
+        ],
+        "quote": "Always learning: every project teaches something new."
+    },
+    "testimonials": {
+        "kicker": "Client love",
+        "icon": "Star",
+        "title": "What clients say about working with me",
+        "description": "Feedback from founders, agencies and business owners I have helped launch and grow their products.",
+        "autoplay": 6500,
+        "rating": {
+            "score": "5.0",
+            "label": "Average client rating",
+            "note": "Across delivered projects"
+        },
+        "items": [
+            {
+                "name": "Sarah M.",
+                "role": "Startup Founder",
+                "project": "SaaS dashboard",
+                "quote": "Kamrul delivered a clean web app interface and understood the business flow very quickly. The final result felt modern, fast, and easy to manage.",
+                "rating": 5,
+                "avatar": "",
+                "color": "#17a86e"
+            },
+            {
+                "name": "David R.",
+                "role": "Agency Owner",
+                "project": "Agency website",
+                "quote": "The communication was clear and the Vue components were structured nicely. I could reuse sections and continue the project without confusion.",
+                "rating": 5,
+                "avatar": "",
+                "color": "#2563eb"
+            },
+            {
+                "name": "Nadia K.",
+                "role": "Shop Manager",
+                "project": "Admin system",
+                "quote": "The admin panel made our daily work easier. Products, orders, and reports were organized in a simple way for non-technical users.",
+                "rating": 5,
+                "avatar": "",
+                "color": "#f97316"
+            }
+        ],
+        "trust": [
+            {
+                "icon": "BadgeCheck",
+                "title": "Clear scope",
+                "text": "Work starts with defined pages, features and delivery expectations."
+            },
+            {
+                "icon": "Award",
+                "title": "Premium UI",
+                "text": "Layouts designed to feel clean, modern and right for real businesses."
+            },
+            {
+                "icon": "ShieldCheck",
+                "title": "Reliable build",
+                "text": "Practical, maintainable Laravel + Vue structure that is handover-ready."
+            }
+        ]
+    },
+    "contact": {
+        "kicker": "Start a project",
+        "icon": "Send",
+        "title": "Have a Laravel or Vue.js project in mind?",
+        "description": "Send a short message about your website, dashboard, admin panel or custom web app. I will review the idea and reply with the next best step.",
+        "recipient": "hello@example.com",
+        "availability": {
+            "text": "Available for new projects",
+            "note": "Usually replies within 24 hours"
+        },
+        "methods": [
+            {
+                "icon": "Mail",
+                "label": "Email",
+                "value": "hello@example.com",
+                "href": "mailto:hello@example.com",
+                "copy": true
+            },
+            {
+                "icon": "Phone",
+                "label": "Phone",
+                "value": "+880 1234 567890",
+                "href": "tel:+8801234567890",
+                "copy": true
+            },
+            {
+                "icon": "MapPin",
+                "label": "Location",
+                "value": "Bangladesh, Remote Available",
+                "href": ""
+            }
+        ],
+        "projectTypes": [
+            {
+                "label": "Business website",
+                "icon": "Store"
+            },
+            {
+                "label": "Laravel + Vue SPA",
+                "icon": "Layers3"
+            },
+            {
+                "label": "Admin panel",
+                "icon": "ServerCog"
+            },
+            {
+                "label": "Bug fixing",
+                "icon": "Wrench"
+            },
+            {
+                "label": "Custom project",
+                "icon": "Sparkles"
+            }
+        ],
+        "budgets": [
+            "< $500",
+            "$500 – $1k",
+            "$1k – $3k",
+            "$3k+"
+        ],
+        "messageLimit": 1000
+    },
+    "footer": {
+        "ctaKicker": "Got an idea?",
+        "ctaTitle": "Let's build something great together.",
+        "ctaButton": {
+            "label": "Start a conversation",
+            "href": "#contact"
+        },
+        "about": "Building clean, responsive and scalable web experiences with Laravel, Vue.js and thoughtful frontend design.",
+        "columns": [
+            {
+                "title": "Navigation",
+                "links": [
+                    {
+                        "label": "Home",
+                        "href": "#home"
+                    },
+                    {
+                        "label": "Work",
+                        "href": "#showcase"
+                    },
+                    {
+                        "label": "Services",
+                        "href": "#services"
+                    },
+                    {
+                        "label": "Projects",
+                        "href": "#projects"
+                    },
+                    {
+                        "label": "About",
+                        "href": "#about"
+                    },
+                    {
+                        "label": "Contact",
+                        "href": "#contact"
+                    }
+                ]
+            },
+            {
+                "title": "Services",
+                "links": [
+                    {
+                        "label": "Laravel + Vue SPA",
+                        "href": "#services"
+                    },
+                    {
+                        "label": "Business Website",
+                        "href": "#services"
+                    },
+                    {
+                        "label": "Admin Panel & Backend",
+                        "href": "#services"
+                    },
+                    {
+                        "label": "Bug Fixing & Maintenance",
+                        "href": "#services"
+                    }
+                ]
+            }
+        ],
+        "copyright": "Kamrul Hasan. All rights reserved.",
+        "madeWith": "Crafted with Laravel & Vue.js"
+    },
+    "seo": {
+        "title": "Kamrul Hasan | Laravel & Vue.js Developer",
+        "description": "Kamrul Hasan is a Laravel and Vue.js developer building fast, scalable SaaS dashboards, business websites and admin panels for startups, agencies and growing brands.",
+        "keywords": [
+            "Laravel developer",
+            "Vue.js developer",
+            "Full-stack developer",
+            "SaaS dashboard",
+            "Admin panel development",
+            "Bangladesh web developer",
+            "Freelance web developer"
+        ],
+        "siteUrl": "",
+        "ogImage": "/images/og-image.jpg",
+        "ogImageAlt": "Kamrul Hasan, Laravel & Vue.js Developer",
+        "twitter": "",
+        "locale": "en_US",
+        "indexable": true
+    }
+}

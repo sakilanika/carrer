@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.vue';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Scroll reveal (v-reveal directive).
+   Uses an animation with `backwards` fill so it never fights an element's
+   own hover transitions/transforms after it has revealed. */
+.reveal:not(.is-revealed) {
+    opacity: 0;
+}
+
+.reveal.is-revealed {
+    animation: reveal-in 0.8s var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes reveal-in {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal:not(.is-revealed) {
+        opacity: 1;
+    }
+
+    .reveal.is-revealed {
+        animation: none;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    font-family: var(--font-sans);
+    background:
+        linear-gradient(135deg, rgba(23, 168, 110, 0.08), transparent 36%),
+        linear-gradient(315deg, rgba(33, 117, 159, 0.08), transparent 32%),
+        var(--bg);
+    color: var(--text);
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-shell {
+    min-height: 100vh;
+    overflow: hidden;
+    overflow: clip;
+}

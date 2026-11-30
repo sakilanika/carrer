@@ -1,0 +1,54 @@
+/* Design tokens shared by the public site and the admin panel. */
+:root {
+    color-scheme: light;
+    --accent: #17a86e;
+    --accent-strong: #118758;
+    --accent-soft: rgba(23, 168, 110, 0.14);
+    --bg: #f7faf8;
+    --surface: rgba(255, 255, 255, 0.78);
+    --surface-solid: #ffffff;
+    --text: #101916;
+    --muted: #62706b;
+    --line: rgba(16, 25, 22, 0.1);
+    --shadow: 0 26px 80px rgba(9, 20, 16, 0.14);
+
+    /* Premium redesign tokens */
+    --font-display: 'Sora', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --accent-2: #14b8a6;
+    --accent-3: #21759f;
+    --accent-text: #0f7a50;
+    --accent-line: rgba(23, 168, 110, 0.32);
+    --accent-glow: rgba(23, 168, 110, 0.45);
+    --surface-2: rgba(16, 25, 22, 0.035);
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.86);
+    --line-strong: rgba(16, 25, 22, 0.16);
+    --grid-line: rgba(16, 25, 22, 0.06);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root.dark {
+    color-scheme: dark;
+    --bg: #07110e;
+    --surface: rgba(11, 24, 20, 0.78);
+    --surface-solid: #0d1b17;
+    --text: #edf8f3;
+    --muted: #a7b8b1;
+    --line: rgba(237, 248, 243, 0.12);
+    --shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+
+    --accent-text: #6ee1ad;
+    --accent-line: rgba(52, 211, 153, 0.3);
+    --accent-glow: rgba(23, 168, 110, 0.5);
+    --surface-2: rgba(237, 248, 243, 0.05);
+    --glass: rgba(13, 27, 23, 0.6);
+    --glass-strong: rgba(13, 27, 23, 0.88);
+    --line-strong: rgba(237, 248, 243, 0.18);
+    --grid-line: rgba(237, 248, 243, 0.05);
+}
+
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
