@@ -65,3 +65,4 @@ Route::prefix('admin/api')->group(function () {
 
 /* ---------- Admin SPA (Vue router handles the rest) ---------- */
 Route::view('/admin/{any?}', 'admin')->where('any', '.*')->name('admin');
+//okay
