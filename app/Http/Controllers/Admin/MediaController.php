@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Media;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
@@ -13,11 +13,14 @@ class MediaController extends Controller
     {
         $request->validate([
             // SVG is intentionally excluded: it can carry scripts.
-            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:10240'],
+            // 4 MB keeps uploads under serverless request limits (Vercel: 4.5 MB);
+            // the admin compresses large images in the browser before uploading.
+            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:4096'],
         ]);
 
-        $path = $request->file('file')->store('uploads', 'public');
+        $file = $request->file('file');
+        $media = Media::fromBytes($file->get(), $file->getMimeType(), $file->getClientOriginalName());
 
-        return response()->json(['url' => Storage::disk('public')->url($path)], 201);
+        return response()->json(['url' => $media->url()], 201);
     }
 }

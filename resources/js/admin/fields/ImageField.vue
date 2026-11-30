@@ -10,16 +10,48 @@ const uploading = ref(false);
 const dragging = ref(false);
 const fileInput = ref(null);
 
-const upload = async (file) => {
-    if (!file) return;
-    if (!file.type.startsWith('image/')) return toast('Please choose an image file.', 'error');
-    if (file.size > 10 * 1024 * 1024) return toast('Image must be smaller than 10 MB.', 'error');
+// Shrink big images in the browser (max 1920px wide, WebP/JPEG) so uploads stay
+// small and fit serverless request limits. GIFs are uploaded untouched.
+const MAX_BYTES = 4 * 1024 * 1024;
+const MAX_WIDTH = 1920;
+const MAX_AREA = 16_000_000; // Safari canvas limit
+
+const compress = async (file) => {
+    if (file.type === 'image/gif' || (file.size < 1.5 * 1024 * 1024 && file.type !== 'image/png')) return file;
+
+    const bitmap = await createImageBitmap(file);
+    let scale = Math.min(1, MAX_WIDTH / bitmap.width);
+    scale = Math.min(scale, Math.sqrt(MAX_AREA / (bitmap.width * bitmap.height)));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+
+    const encode = (type, quality) => new Promise((resolve) => canvas.toBlob(resolve, type, quality));
+    let blob = await encode('image/webp', 0.86);
+    if (!blob || blob.type !== 'image/webp') blob = await encode('image/jpeg', 0.86);
+    if (blob && blob.size > MAX_BYTES) blob = await encode(blob.type, 0.7);
+    if (!blob || blob.size >= file.size) return file;
+
+    const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.' + ext, { type: blob.type });
+};
+
+const upload = async (picked) => {
+    if (!picked) return;
+    if (!picked.type.startsWith('image/')) return toast('Please choose an image file.', 'error');
 
     uploading.value = true;
     try {
+        const file = await compress(picked).catch(() => picked);
+        if (file.size > MAX_BYTES) {
+            toast('Image is still larger than 4 MB after compression. Please use a smaller image.', 'error', 6000);
+            return;
+        }
         const { url } = await api.upload(file);
         model.value = url;
-        toast('Image uploaded');
+        toast(file !== picked ? `Image optimised (${(picked.size / 1048576).toFixed(1)} → ${(file.size / 1048576).toFixed(1)} MB) and uploaded` : 'Image uploaded');
     } catch (e) {
         toast(e.errors?.file?.[0] ?? e.message, 'error');
     } finally {
@@ -48,7 +80,7 @@ const onDrop = (e) => {
             <div v-else class="placeholder">
                 <UploadCloud :size="26" />
                 <strong>Drop an image or click to upload</strong>
-                <small>JPG, PNG, WEBP or GIF · up to 10 MB</small>
+                <small>JPG, PNG, WEBP or GIF · large images are optimised automatically</small>
             </div>
 
             <div v-if="uploading" class="overlay"><LoaderCircle class="spin" :size="26" /> Uploading…</div>

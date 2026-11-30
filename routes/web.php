@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\InquiryController;
+use App\Http\Controllers\MediaController;
 use App\Support\SiteContent;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,8 @@ Route::get('/sitemap.xml', function () {
 
     return response($xml, 200, ['Content-Type' => 'application/xml']);
 });
+
+Route::get('/media/{media}/{name?}', [MediaController::class, 'show'])->whereNumber('media')->name('media.show');
 
 Route::post('/contact', [InquiryController::class, 'store'])
     ->middleware('throttle:5,1')

@@ -147,19 +147,62 @@ class AdminApiTest extends TestCase
         $this->assertModelMissing($inquiry);
     }
 
-    public function test_image_upload(): void
+    public function test_image_upload_is_stored_in_the_database_and_served(): void
     {
-        Storage::fake('public');
+        $url = $this->actingAs($this->admin())
+            ->postJson('/admin/api/media', ['file' => UploadedFile::fake()->image('Home Page.png', 1200, 2400)])
+            ->assertCreated()
+            ->json('url');
 
-        $response = $this->actingAs($this->admin())
-            ->postJson('/admin/api/media', ['file' => UploadedFile::fake()->image('shot.png', 1200, 2400)])
-            ->assertCreated();
+        $this->assertMatchesRegularExpression('#^/media/\d+/home-page\.png$#', $url);
 
-        Storage::disk('public')->assertExists('uploads/'.basename($response->json('url')));
+        $this->get($url)
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png')
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
 
         $this->actingAs($this->admin())
             ->postJson('/admin/api/media', ['file' => UploadedFile::fake()->create('x.svg', 1, 'image/svg+xml')])
             ->assertStatus(422);
+
+        $this->actingAs($this->admin())
+            ->postJson('/admin/api/media', ['file' => UploadedFile::fake()->image('huge.jpg')->size(5000)])
+            ->assertStatus(422);
+    }
+
+    public function test_media_import_moves_storage_images_into_the_database(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('uploads/shot.png', UploadedFile::fake()->image('shot.png')->get());
+
+        $hero = SiteContent::get('hero');
+        $hero['photo'] = '/storage/uploads/shot.png';
+        SiteContent::put('hero', $hero);
+
+        $this->artisan('media:import')->assertSuccessful();
+
+        $photo = SiteContent::get('hero')['photo'];
+        $this->assertMatchesRegularExpression('#^/media/\d+/shot\.png$#', $photo);
+        $this->get($photo)->assertOk();
+    }
+
+    public function test_push_copies_everything_to_another_database(): void
+    {
+        $target = tempnam(sys_get_temp_dir(), 'push').'.sqlite';
+        touch($target);
+
+        $admin = $this->admin();
+        SiteContent::put('footer', ['ctaTitle' => 'Pushed!']);
+        Inquiry::create(['name' => 'A', 'email' => 'a@example.com', 'message' => 'Hello there, project!']);
+
+        $this->artisan('portfolio:push', ['url' => "sqlite:{$target}", '--force' => true])->assertSuccessful();
+
+        $pdo = new \PDO("sqlite:{$target}");
+        $this->assertSame($admin->email, $pdo->query('select email from users')->fetchColumn());
+        $this->assertStringContainsString('Pushed!', $pdo->query("select data from sections where key = 'footer'")->fetchColumn());
+        $this->assertSame(1, (int) $pdo->query('select count(*) from inquiries')->fetchColumn());
+
+        @unlink($target);
     }
 
     public function test_password_change_requires_current_password(): void

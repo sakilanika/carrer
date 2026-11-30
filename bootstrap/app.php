@@ -13,6 +13,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo('/admin/login');
+
+        // On Vercel every request arrives through Vercel's proxy: trust it so
+        // https URLs and client IPs are detected correctly. (VERCEL=1 is set by Vercel.)
+        if (getenv('VERCEL')) {
+            $middleware->trustProxies(at: '*');
+        }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

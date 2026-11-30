@@ -18,10 +18,11 @@ class InquiryController extends Controller
         }
 
         if ($search = trim((string) $request->input('search'))) {
+            // whereLike is case-insensitive on SQLite, MySQL and Postgres (ILIKE).
             $query->where(fn ($q) => $q
-                ->where('name', 'like', "%{$search}%")
-                ->orWhere('email', 'like', "%{$search}%")
-                ->orWhere('message', 'like', "%{$search}%"));
+                ->whereLike('name', "%{$search}%")
+                ->orWhereLike('email', "%{$search}%")
+                ->orWhereLike('message', "%{$search}%"));
         }
 
         return response()->json([
