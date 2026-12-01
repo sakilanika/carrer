@@ -35,4 +35,16 @@ if (! is_dir('/tmp/views')) {
     @mkdir('/tmp/views', 0755, true);
 }
 
-require __DIR__.'/../public/index.php';
+// Boot Laravel directly (public/ is not deployed as static files on Vercel).
+define('LARAVEL_START', microtime(true));
+
+if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
+    require $maintenance;
+}
+
+require __DIR__.'/../vendor/autoload.php';
+
+/** @var Illuminate\Foundation\Application $app */
+$app = require_once __DIR__.'/../bootstrap/app.php';
+
+$app->handleRequest(Illuminate\Http\Request::capture());
